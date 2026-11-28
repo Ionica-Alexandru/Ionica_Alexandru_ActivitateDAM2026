@@ -90,6 +90,15 @@ public class ActivitatePrimara extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        Button buton4=findViewById(R.id.buttonVreme);
+        buton4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent=new Intent(ActivitatePrimara.this,ActivitateVreme.class);
+                startActivity(intent);
+            }
+        });
     }
 
 
