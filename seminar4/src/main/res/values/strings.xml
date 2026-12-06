@@ -21,7 +21,7 @@
     <string name="lidl">Lidl</string>
     <string name="la_cocos">La Cocos</string>
     <string name="nota_utilizatori">Nota sticlei:</string>
-    <string name="interogheaza_baze_de_date_sticle">Interogheaza baze de date sticle</string>
+    <string name="interogheaza_baze_de_date_sticle">Interogheaza lista de sticle</string>
     <string name="aplicatie_pentru_sticle_de_apa">Aplicatie pentru sticle de apa</string>
     <string name="adauga_brand_de_sticla">Adauga brand de sticla</string>
     <string name="adauga_sticla">Adauga sticla</string>
@@ -31,6 +31,13 @@
     <string name="localitate">Localitate</string>
     <string name="afiseaza_vremea">Afiseaza vremea</string>
     <string name="textview">TextView</string>
+    <string name="id_ul_sticlei">id-ul sticlei</string>
+    <string name="adauga_brand_de_sticla_in_bd">Afiseaza din BD</string>
+    <string name="introdu_in_bd">Introdu in BD</string>
+    <string name="toate_sticlele">Toate sticlele</string>
+    <string name="sticle_dupa_brand">Sticle dupa brand</string>
+    <string name="baza_de_date_sticle">Baza de date Sticle</string>
+    <string name="sterge_tot">Sterge tot</string>
     <string-array name="tipuri_apa">
         <item>Plata</item>
         <item>Minerala</item>

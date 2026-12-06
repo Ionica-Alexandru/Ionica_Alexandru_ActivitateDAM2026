@@ -39,15 +39,14 @@ public class ActivitatePrimara extends AppCompatActivity {
         });
 
 
-        Intent intent=getIntent();
-        Bundle bundle=intent.getExtras();
-        if(bundle!=null)
-        {
+        Intent intent = getIntent();
+        Bundle bundle = intent.getExtras();
+        if (bundle != null) {
 
 
-            Sticla sticla=bundle.getParcelable("sticla_key");
+            Sticla sticla = bundle.getParcelable("sticla_key");
             sticlele.add(sticla);
-            stringuri_sticle= sticlele.stream()
+            stringuri_sticle = sticlele.stream()
                     .map(st -> st.toString())
                     .collect(Collectors.toList());
 //            TextView txtDesc=findViewById(R.id.textView4);
@@ -58,23 +57,23 @@ public class ActivitatePrimara extends AppCompatActivity {
 //            listV.setAdapter(adapter);
         }
 
-        Button buton=findViewById(R.id.button);
-        buton.setOnClickListener(new View.OnClickListener(){
+        Button buton = findViewById(R.id.button);
+        buton.setOnClickListener(new View.OnClickListener() {
 
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(ActivitatePrimara.this,MainActivity.class);
+                Intent intent = new Intent(ActivitatePrimara.this, MainActivity.class);
                 startActivity(intent);
             }
         });
 
-        Button buton2=findViewById(R.id.button2);
+        Button buton2 = findViewById(R.id.button2);
         buton2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent2=new Intent(ActivitatePrimara.this,ActivitateTertiara.class);
+                Intent intent2 = new Intent(ActivitatePrimara.this, ActivitateTertiara.class);
 
-                Bundle bundle2=new Bundle();
+                Bundle bundle2 = new Bundle();
                 bundle2.putParcelableArrayList("list_key", (ArrayList<? extends Parcelable>) sticlele);
                 intent2.putExtras(bundle2);
                 startActivity(intent2);
@@ -82,24 +81,41 @@ public class ActivitatePrimara extends AppCompatActivity {
             }
         });
 
-        Button buton3=findViewById(R.id.buttonPoze);
+        Button buton3 = findViewById(R.id.buttonPoze);
         buton3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(ActivitatePrimara.this,ActivitatePoze.class);
+                Intent intent = new Intent(ActivitatePrimara.this, ActivitatePoze.class);
                 startActivity(intent);
             }
         });
 
-        Button buton4=findViewById(R.id.buttonVreme);
+        Button buton4 = findViewById(R.id.buttonVreme);
         buton4.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent=new Intent(ActivitatePrimara.this,ActivitateVreme.class);
+                Intent intent = new Intent(ActivitatePrimara.this, ActivitateVreme.class);
                 startActivity(intent);
             }
         });
-    }
 
+        Button buton6=findViewById(R.id.button5);
+        buton6.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent1=new Intent(ActivitatePrimara.this,ActivitateDatabase.class);
+                startActivity(intent1);
+            }
+        });
+
+        Button buton5=findViewById(R.id.buttonAfiseazaListaBD);
+        buton5.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent1=new Intent(ActivitatePrimara.this,ActivitateTertiara2.class);
+                startActivity(intent1);
+            }
+        });
+    }
 
 }

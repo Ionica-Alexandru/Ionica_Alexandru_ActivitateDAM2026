@@ -4,14 +4,19 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 enum tip {Plata, Minerala, De_Izvor ,Sifon}
+
 public class Sticla implements Parcelable, Serializable
 {
+
     String brand;
     tip tip_apa;
     int volum;
