@@ -3,6 +3,7 @@ package com.example.seminar4;
 import static android.view.View.VISIBLE;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.view.View;
@@ -27,6 +28,14 @@ public class ActivitatePrimara extends AppCompatActivity {
 
     static List<Sticla> sticlele=new ArrayList<>();
     List<String> stringuri_sticle=new ArrayList<>();
+    int nr=0;
+    public void citesteIterator()
+    {
+        SharedPreferences sp;
+        sp=getSharedPreferences("sharedPref",MODE_PRIVATE);
+        nr=sp.getInt("numar",0);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,12 +46,12 @@ public class ActivitatePrimara extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        ActivitatePreferinte.citestePref(ActivitatePrimara.this);
 
         Intent intent = getIntent();
         Bundle bundle = intent.getExtras();
         if (bundle != null) {
-
+            nr=bundle.getInt("numar");
 
             Sticla sticla = bundle.getParcelable("sticla_key");
             sticlele.add(sticla);
@@ -63,7 +72,10 @@ public class ActivitatePrimara extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(ActivitatePrimara.this, MainActivity.class);
+                citesteIterator();
+                intent.putExtra("numar",nr);
                 startActivity(intent);
+                finish();
             }
         });
 
@@ -114,6 +126,25 @@ public class ActivitatePrimara extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent1=new Intent(ActivitatePrimara.this,ActivitateTertiara2.class);
                 startActivity(intent1);
+            }
+        });
+
+        Button butonFav=findViewById(R.id.buttonFav);
+        butonFav.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent1=new Intent(ActivitatePrimara.this,ActivitateTertiara3.class);
+                startActivity(intent1);
+            }
+        });
+
+        Button butonPref=findViewById(R.id.buttonPref);
+        butonPref.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent1=new Intent(ActivitatePrimara.this,ActivitatePreferinte.class);
+                startActivity(intent1);
+                finish();
             }
         });
     }

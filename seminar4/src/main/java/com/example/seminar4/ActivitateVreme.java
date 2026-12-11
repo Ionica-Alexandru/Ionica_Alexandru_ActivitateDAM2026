@@ -41,6 +41,7 @@ public class ActivitateVreme extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        ActivitatePreferinte.citestePref(ActivitateVreme.this);
 
         EditText cautaOras = findViewById(R.id.cautaOras);
         ExecutorService executor = Executors.newSingleThreadExecutor();

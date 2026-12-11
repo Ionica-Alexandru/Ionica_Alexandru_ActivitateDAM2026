@@ -23,7 +23,7 @@
     <string name="nota_utilizatori">Nota sticlei:</string>
     <string name="interogheaza_baze_de_date_sticle">Interogheaza lista de sticle</string>
     <string name="aplicatie_pentru_sticle_de_apa">Aplicatie pentru sticle de apa</string>
-    <string name="adauga_brand_de_sticla">Adauga brand de sticla</string>
+    <string name="adauga_brand_de_sticla">Adauga sticla</string>
     <string name="adauga_sticla">Adauga sticla</string>
     <string name="baza_de_date_sticle_cu_apa">Baza de date sticle cu apa</string>
     <string name="inapoi">Inapoi</string>
@@ -38,6 +38,14 @@
     <string name="sticle_dupa_brand">Sticle dupa brand</string>
     <string name="baza_de_date_sticle">Baza de date Sticle</string>
     <string name="sterge_tot">Sterge tot</string>
+    <string name="preferinte_user">Preferinte user</string>
+    <string name="sticle_favorite">Sticle favorite</string>
+    <string name="prognoza_vreme">Prognoza vreme</string>
+    <string name="lista_cu_poze">Lista cu poze</string>
+    <string name="preferinte">Preferinte</string>
+    <string name="font">Font</string>
+    <string name="salveaza">Salveaza</string>
+    <string name="culoare_background">Culoare background</string>
     <string-array name="tipuri_apa">
         <item>Plata</item>
         <item>Minerala</item>
@@ -47,5 +55,20 @@
     <string-array name="nr_zile">
         <item>1 zi</item>
         <item>5 zile</item>
+    </string-array>
+    <string-array name="fonturi">
+        <item>casual</item>
+        <item>cursive</item>
+        <item>sans-serif</item>
+        <item>serif</item>
+        <item>monospace</item>
+    </string-array>
+    <string-array name="culori_back">
+        <item>Gri Deschis</item>
+        <item>Galben deschis</item>
+        <item>Albastru deschis</item>
+        <item>Verde mentă</item>
+        <item>Roz pastel</item>
+        <item>Mov lavandă deschis</item>
     </string-array>
 </resources>

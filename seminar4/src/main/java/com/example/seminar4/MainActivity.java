@@ -1,6 +1,7 @@
 package com.example.seminar4;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.view.View;
@@ -24,6 +25,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.FileOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +43,7 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        ActivitatePreferinte.citestePref(MainActivity.this);
 
         EditText txtBrand = findViewById(R.id.brand_ET);
         Spinner spinner = findViewById(R.id.tip_s);
@@ -56,30 +59,26 @@ public class MainActivity extends AppCompatActivity {
         cb_array.add(findViewById(R.id.lacocos_cb));
         RatingBar ratingBar = findViewById(R.id.nota_rb);
 
-        Intent intent1=getIntent();
-        if(intent1.hasExtra("sticla_key"))
-        {
-            Sticla st=intent1.getParcelableExtra("sticla_key");
+        Intent intent1 = getIntent();
+        if (intent1.hasExtra("sticla_key")) {
+            Sticla st = intent1.getParcelableExtra("sticla_key");
             txtBrand.setText(st.brand);
             spinner.setSelection(st.tip_apa.ordinal());
-            String V="";
-            if(st.volum>=2000)
-                V=st.volum/1000+"l";
+            String V = "";
+            if (st.volum >= 2000)
+                V = st.volum / 1000 + "l";
             else
-                V=st.volum+"ml";
-            for(int i=0;i<radioGroup.getChildCount();i++)
-            {
-                RadioButton rb= (RadioButton) radioGroup.getChildAt(i);
-                if(rb.getText().toString().equals(V))
+                V = st.volum + "ml";
+            for (int i = 0; i < radioGroup.getChildCount(); i++) {
+                RadioButton rb = (RadioButton) radioGroup.getChildAt(i);
+                if (rb.getText().toString().equals(V))
                     rb.setChecked(true);
             }
             txtPret.setText(String.valueOf(st.pret));
-            List<String> magazinelee=st.magazine;
-            for(String m : magazinelee)
-            {
-                for(CheckBox cb : cb_array)
-                {
-                    if(m.equals(cb.getText()))
+            List<String> magazinelee = st.magazine;
+            for (String m : magazinelee) {
+                for (CheckBox cb : cb_array) {
+                    if (m.equals(cb.getText()))
                         cb.setChecked(true);
                 }
             }
@@ -130,15 +129,30 @@ public class MainActivity extends AppCompatActivity {
                     intentResult.putExtra("sticla_key", (Parcelable) sticla);
                     setResult(RESULT_OK, intentResult);
                     finish();
-                }
-                else {
-
+                } else {
                     Intent intent2 = new Intent(MainActivity.this, ActivitatePrimara.class);
                     Bundle bundle = new Bundle();
-                    bundle.putParcelable("sticla_key",sticla);
+                    bundle.putParcelable("sticla_key", sticla);
+
+                    try {
+                        String magazineStr = String.join(";", sticla.magazine);
+                        String linieCSV = sticla.brand + "," +
+                                sticla.tip_apa + "," +
+                                sticla.volum + "," +
+                                sticla.pret + "," +
+                                magazineStr + "," +
+                                sticla.nota + "\n";
+
+                        FileOutputStream fos = openFileOutput("sticle.txt", MODE_APPEND);
+                        fos.write(linieCSV.getBytes());
+                        fos.close();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
 
                     intent2.putExtras(bundle);
                     startActivity(intent2);
+                    finish();
 
                 }
 

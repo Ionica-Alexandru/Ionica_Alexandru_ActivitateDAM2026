@@ -38,7 +38,7 @@ public class ActivitatePoze extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        ActivitatePreferinte.citestePref(ActivitatePoze.this);
         List<ImagineDomeniu> lista = new ArrayList<>();
 
         List<String> linkuriImagini = new ArrayList<>();

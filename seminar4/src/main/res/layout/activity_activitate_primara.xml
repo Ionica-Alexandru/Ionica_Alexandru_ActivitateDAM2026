@@ -8,17 +8,17 @@
     tools:context=".ActivitatePrimara">
 
     <Button
-        android:id="@+id/buttonAfiseazaListaBD"
-        android:layout_width="142dp"
-        android:layout_height="81dp"
-        android:text="@string/adauga_brand_de_sticla_in_bd"
+        android:id="@+id/buttonPref"
+        android:layout_width="147dp"
+        android:layout_height="66dp"
+        android:text="@string/preferinte_user"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.825"
+        app:layout_constraintHorizontal_bias="0.89"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView"
-        app:layout_constraintVertical_bias="0.816" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.912" />
 
     <TextView
         android:id="@+id/textView"
@@ -43,23 +43,48 @@
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.894"
+        app:layout_constraintHorizontal_bias="0.886"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.612" />
+        app:layout_constraintVertical_bias="0.513" />
 
     <Button
-        android:id="@+id/buttonPoze"
-        android:layout_width="113dp"
-        android:layout_height="69dp"
-        android:layout_marginTop="58dp"
-        android:text="Lista cu poze"
+        android:id="@+id/buttonAfiseazaListaBD"
+        android:layout_width="142dp"
+        android:layout_height="81dp"
+        android:text="@string/adauga_brand_de_sticla_in_bd"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.208"
+        app:layout_constraintHorizontal_bias="0.817"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView"
+        app:layout_constraintVertical_bias="0.664" />
+
+    <Button
+        android:id="@+id/button5"
+        android:layout_width="118dp"
+        android:layout_height="68dp"
+        android:text="@string/introdu_in_bd"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.146"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.73" />
+        app:layout_constraintVertical_bias="0.781" />
+
+    <Button
+        android:id="@+id/buttonFav"
+        android:layout_width="144dp"
+        android:layout_height="62dp"
+        android:text="@string/sticle_favorite"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.108"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.908" />
 
     <Button
         android:id="@+id/button"
@@ -69,10 +94,10 @@
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.122"
+        app:layout_constraintHorizontal_bias="0.115"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView"
-        app:layout_constraintVertical_bias="0.353" />
+        app:layout_constraintVertical_bias="0.202" />
 
     <Button
         android:id="@+id/buttonVreme"
@@ -80,23 +105,25 @@
         android:layout_height="69dp"
         android:layout_marginStart="65dp"
         android:layout_marginTop="73dp"
-        android:text="Prognoza vreme"
+        android:text="@string/prognoza_vreme"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.7"
+        app:layout_constraintHorizontal_bias="0.691"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.725" />
+        app:layout_constraintVertical_bias="0.617" />
 
     <Button
-        android:id="@+id/button5"
-        android:layout_width="118dp"
-        android:layout_height="68dp"
-        android:text="@string/introdu_in_bd"
+        android:id="@+id/buttonPoze"
+        android:layout_width="113dp"
+        android:layout_height="69dp"
+        android:layout_marginTop="58dp"
+        android:text="@string/lista_cu_poze"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.153"
+        app:layout_constraintHorizontal_bias="0.201"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.88" />
+        app:layout_constraintVertical_bias="0.625" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

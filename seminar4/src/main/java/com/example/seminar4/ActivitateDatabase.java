@@ -44,8 +44,8 @@ public class ActivitateDatabase extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        ActivitatePreferinte.citestePref(ActivitateDatabase.this);
         database=Room.databaseBuilder(this,SticlaDatabase.class,"SticlaDatabase").allowMainThreadQueries().build();
-
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Handler handler = new Handler(Looper.getMainLooper());

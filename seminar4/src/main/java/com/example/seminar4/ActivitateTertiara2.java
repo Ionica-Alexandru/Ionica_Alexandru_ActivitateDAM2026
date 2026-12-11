@@ -40,7 +40,7 @@ public class ActivitateTertiara2 extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        ActivitatePreferinte.citestePref(ActivitateTertiara2.this);
         database=Room.databaseBuilder(ActivitateTertiara2.this,SticlaDatabase.class,"SticlaDatabase").allowMainThreadQueries().build();
         ListView lv=findViewById(R.id.listViewBD);
 

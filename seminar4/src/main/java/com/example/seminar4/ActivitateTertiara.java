@@ -1,6 +1,7 @@
 package com.example.seminar4;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.view.View;
@@ -18,12 +19,20 @@ import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ActivitateTertiara extends AppCompatActivity {
 
     private List<Sticla> sticle=null;////////////////////////////////////////////////////////////////
     private int idModificat=0;/////////////////////////////////////////////////////////
     private SticlaAdapter adapter=null;/////////////////////////////////////////
+    int nr=0;
+    public void citesteIterator()
+    {
+        SharedPreferences sp;
+        sp=getSharedPreferences("sharedPref2",MODE_PRIVATE);
+        nr=sp.getInt("numar",0);
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -34,7 +43,7 @@ public class ActivitateTertiara extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        ActivitatePreferinte.citestePref(ActivitateTertiara.this);
 
         Intent intent=getIntent();
         Bundle bundle=intent.getExtras();
@@ -61,16 +70,39 @@ public class ActivitateTertiara extends AppCompatActivity {
                     }
                 });
 
-                listV.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+//                listV.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+//                    @Override
+//                    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+//                        sticle.remove(position);
+//                        listV.setAdapter(adapter);
+//                        return true;
+//                    }
+//                });
+                listV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                     @Override
-                    public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                        sticle.remove(position);
-                        listV.setAdapter(adapter);
-                        return true;
+                    public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                        citesteIterator();
+
+                        SharedPreferences sp;
+                        sp=getSharedPreferences("sharedPref2",MODE_PRIVATE);
+                        SharedPreferences.Editor editor=sp.edit();
+                        editor.putString("brand"+nr,sticle.get(position).brand);
+                        editor.putString("tip"+nr,String.valueOf(sticle.get(position).tip_apa));
+                        editor.putInt("volum"+nr,sticle.get(position).volum);
+                        editor.putFloat("pret"+nr,sticle.get(position).pret);
+                        editor.putString("magazine"+nr,sticle.get(position).magazine.stream().collect(Collectors.joining(", ")));
+                        editor.putFloat("nota"+nr,sticle.get(position).nota);
+                        nr++;
+                        editor.putInt("numar",nr);
+                        editor.commit();
+                        bundle.putInt("numar",nr);
                     }
                 });
+
             }
         }
+
+        
     }
 
     @Override
